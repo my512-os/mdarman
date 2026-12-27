@@ -750,7 +750,86 @@ footer {
     100% { transform: translateX(-50%); }
   }
 }
-  
+
+
+
+
+  /* ── TRACKING FLOW ── */
+.flow-wrap {
+  display:flex; align-items:center; justify-content:center;
+  max-width:1100px; margin:0 auto;
+}
+.flow-node {
+  background:var(--dark3); border:1px solid var(--border);
+  border-radius:16px; padding:1.3rem 1.4rem; text-align:center;
+  min-width:130px; flex-shrink:0;
+  animation:nodePulse 6s ease-in-out infinite;
+}
+.flow-node i { font-size:1.5rem; color:var(--cyan); margin-bottom:.6rem; display:block; }
+.flow-node h4 { font-size:.9rem; font-weight:700; }
+.flow-node span { font-size:.72rem; color:var(--muted); display:block; margin-top:.2rem; }
+.flow-node.small { padding:.8rem 1.2rem; min-width:140px; display:flex; align-items:center; gap:.7rem; text-align:left; }
+.flow-node.small i { margin:0; font-size:1.1rem; }
+.flow-dest { display:flex; flex-direction:column; gap:.8rem; }
+
+.fn-1 { animation-delay:0s; }
+.fn-2 { animation-delay:1.5s; }
+.fn-3 { animation-delay:3s; }
+.fn-4 { animation-delay:4.5s; }
+
+.flow-line {
+  flex:1; height:2px; min-width:30px; position:relative;
+  background:rgba(0,212,255,.15);
+}
+.flow-line::after {
+  content:''; position:absolute; top:-3px; left:0;
+  width:8px; height:8px; border-radius:50%;
+  background:var(--cyan); box-shadow:0 0 12px var(--cyan);
+  opacity:0; animation:dotX 6s linear infinite;
+}
+.fl-1::after { animation-delay:.75s; }
+.fl-2::after { animation-delay:2.25s; }
+.fl-3::after { animation-delay:3.75s; }
+
+@keyframes dotX {
+  0%   { left:0; opacity:0; }
+  2%   { opacity:1; }
+  16%  { opacity:1; }
+  18%  { left:calc(100% - 8px); opacity:0; }
+  100% { left:calc(100% - 8px); opacity:0; }
+}
+@keyframes dotY {
+  0%   { top:0; opacity:0; }
+  2%   { opacity:1; }
+  16%  { opacity:1; }
+  18%  { top:calc(100% - 8px); opacity:0; }
+  100% { top:calc(100% - 8px); opacity:0; }
+}
+@keyframes nodePulse {
+  0%, 30%, 100% { border-color:var(--border); box-shadow:none; }
+  5%, 22% { border-color:var(--cyan); box-shadow:0 0 24px rgba(0,212,255,.35); }
+}
+
+.flow-events {
+  display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center;
+  margin-top:2.5rem;
+}
+.flow-events span {
+  background:rgba(0,212,255,.08); border:1px solid rgba(0,212,255,.25);
+  color:var(--cyan); padding:.35rem .9rem; border-radius:100px;
+  font-size:.78rem; font-weight:600;
+}
+.flow-note { text-align:center; color:var(--muted); font-size:.85rem; margin-top:1.2rem; }
+
+@media(max-width:768px) {
+  .flow-wrap { flex-direction:column; }
+  .flow-line { flex:none; width:2px; height:40px; min-width:0; }
+  .flow-line::after { top:0; left:-3px; animation-name:dotY; }
+  .flow-dest { width:100%; align-items:center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-node, .flow-line::after { animation:none; }
+}
   
 </style>
 </head>
@@ -1161,6 +1240,55 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 </section>
 
+<!-- TRACKING FLOW -->
+<section id="flow" style="background:var(--dark);">
+  <div class="reveal" style="text-align:center;">
+    <div class="sec-tag">Data Flow</div>
+    <h2 class="sec-title">Every Event. Tracked. Verified.</h2>
+    <p class="sec-sub" style="margin-left:auto;margin-right:auto;">This is how I make sure no conversion gets lost, from the first click to your ad platform.</p>
+  </div>
+
+  <div class="flow-wrap reveal">
+    <div class="flow-node fn-1">
+      <i class="fas fa-globe"></i>
+      <h4>Your Website</h4>
+      <span>Browser events</span>
+    </div>
+    <div class="flow-line fl-1"></div>
+
+    <div class="flow-node fn-2">
+      <i class="fas fa-tags"></i>
+      <h4>GTM</h4>
+      <span>Web container</span>
+    </div>
+    <div class="flow-line fl-2"></div>
+
+    <div class="flow-node fn-3">
+      <i class="fas fa-server"></i>
+      <h4>Server Container</h4>
+      <span>Stape / Cloud</span>
+    </div>
+    <div class="flow-line fl-3"></div>
+
+    <div class="flow-dest">
+      <div class="flow-node fn-4 small"><i class="fab fa-facebook-f"></i><h4>Meta CAPI</h4></div>
+      <div class="flow-node fn-4 small"><i class="fas fa-chart-line"></i><h4>GA4</h4></div>
+      <div class="flow-node fn-4 small"><i class="fab fa-google"></i><h4>Google Ads</h4></div>
+    </div>
+  </div>
+
+  <div class="flow-events reveal">
+    <span>✓ PageView</span>
+    <span>✓ ViewContent</span>
+    <span>✓ AddToCart</span>
+    <span>✓ InitiateCheckout</span>
+    <span>✓ Purchase</span>
+  </div>
+  <p class="flow-note reveal">Browser + Server events deduplicated with event_id, so Meta counts every sale once.</p>
+</section>
+
+
+  
 <!-- PROCESS -->
 <section id="process">
   <div class="reveal">
